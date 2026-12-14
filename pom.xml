@@ -10,7 +10,7 @@
 
   <groupId>io.github.suheng1921</groupId>
   <artifactId>keycrate-parent</artifactId>
-  <version>2026.12.0-SNAPSHOT</version>
+  <version>2026.12.0</version>
   <packaging>pom</packaging>
 
   <name>KeyCrate</name>

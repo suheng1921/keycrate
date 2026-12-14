@@ -48,10 +48,13 @@ pwsh tools\verify-versions.ps1                          # prove nothing drifted
 `pom.xml` files and the newest `CHANGELOG.md` section, then writes `version.txt`.
 `build.ps1`, `devdeploy.ps1` and `publish-site.ps1` all read `version.txt`, so no
 script carries a literal version any more.
+The `pom.xml` files carry the plain version without a `-SNAPSHOT` suffix, because Tycho
+requires a module's Maven version to be equal to its OSGi version.
 
 `verify-versions.ps1` is the guard against drift and runs in CI: it compares the
-metadata with `version.txt`, refuses a literal version inside the scripts, refuses a
-hard coded artifact name in the docs and refuses a leftover `.qualifier`.
+metadata with `version.txt`, refuses a `-SNAPSHOT` in a pom, refuses a literal version
+inside the scripts, refuses a hard coded artifact name in the docs and refuses a
+leftover `.qualifier`.
 
 ## The Java package version
 

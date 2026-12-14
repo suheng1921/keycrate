@@ -22,7 +22,7 @@ with the DBeaver-bundled Equinox launcher.
 | Script | Purpose |
 | --- | --- |
 | `tools\build.ps1` | Compile, build the plugin and feature jars into `dist\` |
-| `tools\test.ps1` | Compile and run the JDK-only tests (`tests\…CodecSmoke` / JUnit 5 when available) |
+| `tools\test.ps1` | Compile and run the offline smoke tests (`CodecSmoke`); `-JdkOnly` compiles only the dependency-free subset and runs `tools\smoke-jdk\…\JdkOnlySmoke` without DBeaver |
 | `tools\publish-site.ps1` | Turn `dist\` into a p2 update site in `releng\p2repo`; `-Zip` also writes `dist\KeyCrate-<ver>-p2repo.zip` |
 | `tools\devdeploy.ps1` | Drop the jars into a DBeaver copy for a fast test round-trip |
 | `tools\set-version.ps1` | Rewrite every version holder from `version.txt` (`-Version 2027.1.0`, `-DryRun`) |
@@ -52,6 +52,11 @@ internal codecs. The CI runs Tycho Surefire; the offline script runs the same as
 Covered today: CSV/JSON round trips including quoting, UTF-8 without BOM in every text export,
 secret exclusion, `.dbcm` round trip, wrong-passphrase rejection and the container magic.
 
+`tools\test.ps1 -JdkOnly` needs no DBeaver installation: it compiles only the classes whose imports
+stay inside the JDK and runs `tools\smoke-jdk\io\github\suheng1921\keycrate\tools\JdkOnlySmoke`, which
+covers the formats, the export service, the password strength rating and the "does this connection
+store a password" rule. The `JDK-only self test` CI job runs exactly this mode.
+
 ## Build notes
 
 * `javac` needs `--release 25`; `-release` alone is rejected by this JDK.
@@ -72,6 +77,12 @@ secret exclusion, `.dbcm` round trip, wrong-passphrase rejection and the contain
   converts every non-ASCII character to `\uXXXX`, which both the ISO-8859-1 and the UTF-8 loaders
   decode identically; `tools\verify-versions.ps1` fails the build when a raw non-ASCII character
   reappears.
+* Tycho requires the Maven version of every module to be equal to its OSGi version, so the
+  `pom.xml` files carry `2026.12.0` rather than `2026.12.0-SNAPSHOT`; `tools\verify-versions.ps1`
+  rejects a `-SNAPSHOT` in any pom.
+* The Eclipse 2026-06 repository names the JUnit bundles `junit-jupiter-api` and
+  `junit-jupiter-engine` — there is no `org.junit.jupiter.api` symbolic name — so the tests
+  manifest requires those two names.
 
 ## Release checklist
 

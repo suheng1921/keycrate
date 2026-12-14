@@ -131,7 +131,11 @@ mvn -B -pl tests/io.github.suheng1921.keycrate.tests test
 
 ```powershell
 .\tools\build.ps1        -JdkBin "C:\Java\jdk-25\bin"
+.\tools\test.ps1         -JdkBin "C:\Java\jdk-25\bin"
 .\tools\publish-site.ps1 -JdkBin "C:\Java\jdk-25\bin" -Zip
+
+# 不需要 DBeaver 安装的冒烟测试
+.\tools\test.ps1 -JdkBin "C:\Java\jdk-25\bin" -JdkOnly
 ```
 
 DBeaver 安装目录会自动探测（注册表、`%DBEAVER_HOME%`、常见路径），需要覆盖时传

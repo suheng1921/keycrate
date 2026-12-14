@@ -137,7 +137,11 @@ Without Maven, the script path is fully offline and only needs the JDK plus a DB
 
 ```powershell
 .\tools\build.ps1        -JdkBin "C:\Java\jdk-25\bin"
+.\tools\test.ps1         -JdkBin "C:\Java\jdk-25\bin"
 .\tools\publish-site.ps1 -JdkBin "C:\Java\jdk-25\bin" -Zip
+
+# smoke tests that need no DBeaver installation
+.\tools\test.ps1 -JdkBin "C:\Java\jdk-25\bin" -JdkOnly
 ```
 
 The DBeaver installation is detected automatically (registry, `%DBEAVER_HOME%`, usual folders);

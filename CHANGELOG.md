@@ -41,6 +41,15 @@ exported `io.github.suheng1921.keycrate.api` package keeps
 
 ### Fixed
 
+- The Tycho build failed because the `pom.xml` files carried `2026.12.0-SNAPSHOT` while the
+  manifests carry `2026.12.0`; Tycho requires both to be equal, so the poms now use the plain
+  version and `tools\verify-versions.ps1` refuses a `-SNAPSHOT`.
+- The tests fragment required `org.junit.jupiter.api`, a symbolic name that does not exist in the
+  Eclipse 2026-06 repository (the bundles are `junit-jupiter-api` / `junit-jupiter-engine`); the
+  manifest now requires the real names and `tools\verify-versions.ps1` rejects the old ones.
+- `tools\test.ps1` had no `-JdkOnly` switch and its smoke test needs DBeaver classes, so the
+  `JDK-only self test` CI job always failed; `-JdkOnly` now compiles the dependency-free subset and
+  runs `tools\smoke-jdk\…\JdkOnlySmoke` (same 27 assertions, no DBeaver required).
 - The Chinese bundle name in the update-site metadata was mojibake (`KeyCrate - DBeaver è¿æ¥å­æ®¡çå¨`)
   because `plugin_zh.properties` was read as ISO-8859-1; it now reads
   `KeyCrate - DBeaver 连接凭据管理器`.

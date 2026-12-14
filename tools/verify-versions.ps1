@@ -82,6 +82,16 @@ if ($testsPath) {
     }
 }
 
+# Eclipse 2026-06 ships the JUnit bundles as junit-jupiter-api / junit-jupiter-engine;
+# requiring the old org.junit.jupiter.* symbolic names breaks p2 resolution.
+$script:checks++
+if ($testsPath) {
+    $text = [System.IO.File]::ReadAllText($testsPath)
+    if ($text -match 'org\.junit\.jupiter\.(api|engine)') {
+        Add-Failure "tests manifest: requires the old org.junit.jupiter.* symbolic name; use junit-jupiter-api / junit-jupiter-engine"
+    }
+}
+
 $poms = @(
     'pom.xml',
     'bundles\io.github.suheng1921.keycrate\pom.xml',
@@ -94,9 +104,12 @@ foreach ($pom in $poms) {
     $path = Test-File $pom
     if (-not $path) { continue }
     $text = [System.IO.File]::ReadAllText($path)
-    $expected = "<version>$version-SNAPSHOT</version>"
+    $expected = "<version>$version</version>"
     if (-not $text.Contains($expected)) {
         Add-Failure "$pom`: expected $expected"
+    }
+    if ($text -match '<version>[^<]*-SNAPSHOT</version>') {
+        Add-Failure "$pom`: carries a -SNAPSHOT version; Tycho requires the Maven version to match the OSGi version"
     }
 }
 

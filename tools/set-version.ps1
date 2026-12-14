@@ -69,13 +69,15 @@ Update-File 'releng\io.github.suheng1921.keycrate.site\category.xml' `
 Update-File 'releng\io.github.suheng1921.keycrate.site\category.xml' `
     '(<feature\b[^>]*?\bversion=")[^"]*(")' "`${1}$Version`${2}" 'category version'
 
+# Tycho requires a module's Maven version to equal its OSGi version, so the poms carry
+# the plain three segment version as well (no -SNAPSHOT suffix).
+Update-File 'pom.xml' '(<artifactId>keycrate-parent</artifactId>\s*<version>)[^<]*(</version>)' "`${1}$Version`${2}" 'project version'
 foreach ($pom in @(
-        'pom.xml',
         'bundles\io.github.suheng1921.keycrate\pom.xml',
         'features\io.github.suheng1921.keycrate.feature\pom.xml',
         'tests\io.github.suheng1921.keycrate.tests\pom.xml',
         'releng\io.github.suheng1921.keycrate.site\pom.xml')) {
-    Update-File $pom '(<version>)\d+\.\d+\.\d+(?:\.qualifier)?-SNAPSHOT(</version>)' "`${1}$Version-SNAPSHOT`${2}" 'project version'
+    Update-File $pom '(<parent>[\s\S]*?<version>)[^<]*(</version>)' "`${1}$Version`${2}" 'parent version'
 }
 
 # CHANGELOG: rename the newest dated section and refresh the link block.
