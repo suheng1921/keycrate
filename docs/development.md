@@ -94,3 +94,8 @@ store a password" rule. The `JDK-only self test` CI job runs exactly this mode.
 4. Confirm the zip root contains `content.jar`, `artifacts.jar`, `plugins\`, `features\`
    (required for *Archive…*).
 5. Update `CHANGELOG.md`, tag `v<version>` (matching `version.txt`), push; the release workflow attaches the archives.
+
+The `release` workflow deploys to the `github-pages` environment. The repository setting
+**Settings → Environments → github-pages → Deployment branches and tags** must include a **Tag**
+rule for `v*`; the default rule only allows `main`, which rejects a tag push before any step runs
+with *“Tag "v…" is not allowed to deploy to github-pages due to environment protection rules.”*

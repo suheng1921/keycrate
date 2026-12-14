@@ -73,10 +73,13 @@ zip. Nothing has to be unpacked.
 > The wizard only reads `content.jar` / `artifacts.jar` from the **root** of the archive. A zip that
 > keeps the repository in a sub-folder cannot be used with *Archive…* — unzip it and use *Local…*.
 
-### 3. Online update site (planned)
+### 3. Online update site
 
-`https://suheng1921.github.io/keycrate/p2/` is not published yet; see
-[docs/online-install-plan.md](docs/online-install-plan.md).
+`https://suheng1921.github.io/keycrate/p2/` — published by the release workflow on every `v*` tag.
+In DBeaver: `Help → Install New Software… → Add…`, name it `KeyCrate`, enter that URL, check
+**KeyCrate** → `Next` → accept the unsigned-content prompt → restart DBeaver.
+
+See [docs/online-install-plan.md](docs/online-install-plan.md) for how the site is published.
 
 Details, options and troubleshooting: [docs/install.md](docs/install.md).
 

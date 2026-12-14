@@ -3,10 +3,11 @@
   Copyright (c) 2026 suheng1921
 -->
 
-# Online installation (plan)
+# Online installation
 
-Status: **planned, not published.** The offline paths in [install.md](install.md) are the supported
-way to install KeyCrate today.
+Status: **live.** The update site is served at
+`https://suheng1921.github.io/keycrate/p2/` and is rebuilt by `.github\workflows\release.yml` on
+every `v*` tag. The offline paths in [install.md](install.md) remain available.
 
 ## Goal
 
@@ -18,17 +19,19 @@ way to install KeyCrate today.
 
 * `tools\publish-site.ps1` produces a valid p2 site (`content.jar`, `artifacts.jar`, `plugins\`,
   `features\`, category included) in `releng\p2repo`.
-* `.github\workflows\release.yml` builds on a `v*` tag, copies `releng\p2repo` to `site\p2`, and
-  deploys it with `actions/deploy-pages`.
-* `.github\workflows\build.yml` proves the site is regenerated on every push (artifact upload).
+* `.github\workflows\release.yml` builds on a `v*` tag, copies the site to `site\p2`, and deploys it
+  with `actions/upload-pages-artifact` + `actions/deploy-pages`.
+* `.github\workflows\build.yml` runs the Tycho build and the JDK-only self test on every push.
 
-## Remaining steps
+## Repository settings required for publishing
 
-1. Enable GitHub Pages for the repository (branch `gh-pages` produced by the deploy job).
-2. Run the release workflow once (tag `v<version>`, matching `version.txt`) and confirm
-   `https://suheng1921.github.io/keycrate/p2/content.jar` downloads.
-3. In a clean DBeaver, install from that URL and confirm the menu entry appears after restart.
-4. Update `README.md` and this file with the verified URL.
+* **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+* **Settings → Environments → github-pages → Deployment branches and tags**: the default rule allows
+  only the default branch (`main`), so a tag push is rejected before the job starts with
+  `Tag "v<version>" is not allowed to deploy to github-pages due to environment protection rules.`
+  Add a **Tag** rule with the pattern `v*` (the type must be *Tag*, not *Branch*). The page then
+  reports `1 branch and 1 tag allowed`.
+* Verify after a release run that `https://suheng1921.github.io/keycrate/p2/content.jar` returns 200.
 
 ## Risks
 

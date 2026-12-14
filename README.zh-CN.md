@@ -71,10 +71,13 @@ KeyCrate 只做一件事：展示并管理 DBeaver **已经保存**的连接信�
 > 向导只会在归档**根目录**查找 `content.jar` / `artifacts.jar`。如果拿到的 zip 把仓库放在子目录里，
 > 它不能用于 *Archive…*——请先解压，再用 *Local…*。
 
-### 3. 在线更新站点（规划中）
+### 3. 在线更新站点
 
-`https://suheng1921.github.io/keycrate/p2/` 尚未发布，见
-[docs/online-install-plan.md](docs/online-install-plan.md)。
+`https://suheng1921.github.io/keycrate/p2/` —— 由发布工作流在每次 `v*` 标签时更新。
+在 DBeaver 中：`帮助 → Install New Software… → Add…`，名称填 `KeyCrate`，地址填上面的 URL，
+勾选 **KeyCrate** → `Next` → 接受未签名内容提示 → 重启 DBeaver。
+
+发布机制见 [docs/online-install-plan.md](docs/online-install-plan.md)。
 
 参数、选项与排障详见 [docs/install.md](docs/install.md)。
 

@@ -5,7 +5,7 @@
 
 # Installation
 
-Two ways to install, plus one planned. Both available ways use Eclipse's own
+Three ways to install. All of them use Eclipse's own
 *Install New Software* wizard and end with the same result: the `io.github.suheng1921.keycrate`
 bundle registered in DBeaver and a new `Database → Manage DB Connections`
 ( `Ctrl+Alt+Shift+M` ) entry.
@@ -36,8 +36,8 @@ DBeaver's own JVM and are unaffected by that quirk.
 3. Verify: `Database` menu shows *Manage DB Connections*; `Help → About → Installation Details →
    Plug-ins` lists `io.github.suheng1921.keycrate`.
 
-The same folder can be published over HTTP (for example a GitHub Pages branch) and used as a
-remote update site — see [online-install-plan.md](online-install-plan.md).
+The same folder can be published over HTTP and used as a remote update site; the project does
+exactly that on GitHub Pages — see [online-install-plan.md](online-install-plan.md).
 
 ## 2. Local archive (single zip)
 
@@ -54,10 +54,15 @@ zip must hold `content.jar` / `artifacts.jar` at its **root** (which is what
 `publish-site.ps1 -Zip` produces). A zip that nests the repository inside a folder cannot be used
 here — unzip it and use *Local…* instead.
 
-## 3. GitHub Pages update site (planned)
+## 3. Online update site (GitHub Pages)
 
-Not published yet. The workflow that publishes `releng\p2repo` to Pages exists in
-`.github\workflows\release.yml`; until it runs, use path 1 or 2.
+Location: `https://suheng1921.github.io/keycrate/p2/`
+
+1. In DBeaver: `Help → Install New Software… → Add…`, name it `KeyCrate`, enter the URL above.
+2. Check **KeyCrate** → `Next` → accept the unsigned-content prompt → restart DBeaver.
+
+The site is rebuilt by `.github\workflows\release.yml` on every `v*` tag; see
+[online-install-plan.md](online-install-plan.md) for the publishing setup.
 
 ## Uninstall
 

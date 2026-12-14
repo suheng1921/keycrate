@@ -8,6 +8,13 @@ exported `io.github.suheng1921.keycrate.api` package keeps
 
 ## [Unreleased]
 
+### Changed
+
+- The online update site is live at `https://suheng1921.github.io/keycrate/p2/`; the READMEs and
+  `docs\install.md` now list it as an installation path instead of a plan, and
+  `docs\online-install-plan.md` documents the `github-pages` environment tag rule (`v*`) that the
+  release workflow needs.
+
 ## [2026.12.0] - 2026-12-14
 
 ### Changed
