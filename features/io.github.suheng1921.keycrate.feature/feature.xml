@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+  Copyright (c) 2026 suheng1921
+-->
+<feature
+      id="io.github.suheng1921.keycrate.feature"
+      label="KeyCrate"
+      version="2026.12.0"
+      provider-name="suheng1921"
+      plugin="io.github.suheng1921.keycrate"
+      image="keycrate.png">
+
+   <description>KeyCrate - DBeaver Credential Manager. Lists the saved DBeaver connections, reveals, exports, imports and re-keys their stored credentials.</description>
+
+   <copyright>Copyright (c) 2026 suheng1921</copyright>
+
+   <license url="https://www.apache.org/licenses/LICENSE-2.0">
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+      See the License for the specific language governing permissions and
+      limitations under the License.
+   </license>
+
+   <plugin
+         id="io.github.suheng1921.keycrate"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

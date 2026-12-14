@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+  Copyright (c) 2026 suheng1921
+-->
+<site>
+   <feature
+         url="features/io.github.suheng1921.keycrate.feature_2026.12.0.jar"
+         id="io.github.suheng1921.keycrate.feature"
+         version="2026.12.0">
+      <category name="keycrate"/>
+   </feature>
+
+   <category-def name="keycrate" label="KeyCrate">
+      <description>Credential management for saved DBeaver connections.</description>
+   </category-def>
+</site>

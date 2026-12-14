@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<!--
+  SPDX-License-Identifier: Apache-2.0
+  Copyright (c) 2026 suheng1921
+-->
+<plugin>
+
+   <extension point="org.eclipse.ui.commands">
+      <category
+            id="io.github.suheng1921.keycrate.commands.category"
+            name="%category.name"/>
+      <command
+            id="io.github.suheng1921.keycrate.commands.manageConnections"
+            categoryId="io.github.suheng1921.keycrate.commands.category"
+            name="%command.manageConnections.name"
+            description="%command.manageConnections.description"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler
+            class="io.github.suheng1921.keycrate.internal.ui.handlers.ShowConnectionsHandler"
+            commandId="io.github.suheng1921.keycrate.commands.manageConnections"/>
+   </extension>
+
+   <extension point="org.eclipse.ui.menus">
+      <!-- The Database (dataSourceMenu) menu is contributed by org.jkiss.dbeaver.core. -->
+      <menuContribution
+            allPopups="false"
+            locationURI="menu:dataSourceMenu?after=additions">
+         <command
+               commandId="io.github.suheng1921.keycrate.commands.manageConnections"
+               icon="platform:/plugin/io.github.suheng1921.keycrate/icons/keycrate.png"
+               label="%menu.manageConnections.label"
+               style="push"/>
+      </menuContribution>
+   </extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="io.github.suheng1921.keycrate.commands.manageConnections"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+M3+M"/>
+   </extension>
+
+</plugin>

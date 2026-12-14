@@ -1,0 +1,17 @@
+KeyCrate
+Copyright (c) 2026 suheng1921
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party runtime dependencies
+--------------------------------
+KeyCrate does not bundle third-party code. At runtime it links against the
+DBeaver Community Edition platform and the Eclipse Platform, both of which are
+installed and distributed by their respective projects:
+
+  * DBeaver Community Edition — Apache License 2.0 — https://github.com/dbeaver/dbeaver
+  * Eclipse Platform / Equinox / SWT — Eclipse Public License 2.0 — https://github.com/eclipse-platform
+
+"DBeaver" is a registered trademark of DBeaver Corp. KeyCrate is an independent,
+unofficial project. It is not affiliated with, endorsed by, or sponsored by
+DBeaver Corp.

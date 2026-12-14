@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 suheng1921
+
+# --- Build output -----------------------------------------------------------
+target/
+build/
+bin/
+out/
+dist/
+releng/p2repo/
+releng/**/target/
+*.class
+
+# --- Local verification copies (never commit an Eclipse install) ------------
+orig-dbeaver/
+verify-install/
+verify-site/
+verify-dropins/
+.test-workspace/
+.verify-workspace/
+*.bak-*/
+
+# --- Eclipse workspace metadata (PDE project files are tracked) -------------
+**/.metadata/
+**/.settingstmp/
+**/.recommenders/
+**/.cache/
+
+# --- IDE ---------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+nbproject/
+*.sublime-workspace
+
+# --- Secrets and runtime artifacts -----------------------------------------
+master.json
+*.dbcm
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# --- Logs and dumps --------------------------------------------------------
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# --- OS --------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

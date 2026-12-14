@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 suheng1921
+#
+# Publishes the p2 update site to GitHub Pages and attaches the release assets.
+# Required repository settings:
+#   * Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"
+#   * Secrets: none (GITHUB_TOKEN is enough, contents: write is granted below)
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish update site
+    runs-on: windows-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: |
+            **/pom.xml
+
+      - name: Build
+        run: mvn -B -ntp verify
+
+      - name: Check that the tag matches version.txt
+        shell: pwsh
+        run: |
+          $version = (Get-Content version.txt -Raw).Trim()
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag '$env:GITHUB_REF_NAME' does not match version.txt ($version). Expected tag 'v$version'."
+          }
+          ./tools/verify-versions.ps1
+
+      - name: Stage p2 site
+        run: |
+          $version = (Get-Content version.txt -Raw).Trim()
+          New-Item -ItemType Directory -Force site\p2 | Out-Null
+          Copy-Item -Recurse -Force releng\io.github.suheng1921.keycrate.site\target\repository\* site\p2\
+          Compress-Archive -Path site\p2\* -DestinationPath "KeyCrate-$version-p2repo.zip" -Force
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Attach release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            KeyCrate-*-p2repo.zip
+          generate_release_notes: true

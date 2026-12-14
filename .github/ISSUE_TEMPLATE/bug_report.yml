@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 suheng1921
+name: Bug report
+description: Report a defect in KeyCrate
+title: '[Bug]: '
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Do not paste real credentials, URLs or customer data.**
+        Replace host names with `db.example.com` and passwords with `***`.
+  - type: input
+    id: keycrate-version
+    attributes:
+      label: KeyCrate version
+      description: Help -> About -> Installation Details, or the file name of the downloaded archive.
+      placeholder: 2026.12.0
+    validations:
+      required: true
+  - type: input
+    id: dbeaver-version
+    attributes:
+      label: DBeaver version and edition
+      description: Help -> About. Include Community/Enterprise and the exact build number.
+      placeholder: 26.3.0.202611300918 (Community, Windows x64)
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How was KeyCrate installed?
+      options:
+        - Install New Software (online update site)
+        - Install New Software (local repository folder)
+        - Install New Software (local archive zip)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Actual behaviour, including the exact dialog or error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Database -> Manage DB Connections
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Relevant log
+      description: Paste the KeyCrate-related lines from `<workspace>/.metadata/.log` (redact secrets).
+      render: text
