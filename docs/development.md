@@ -88,6 +88,8 @@ store a password" rule. The `JDK-only self test` CI job runs exactly this mode.
   `**/pom.xml` and deliberately has no restore keys, so every dependency bump (Dependabot)
   discarded the p2 target-platform cache and made Tycho verify take about two minutes instead
   of one.
+* Pushes to `main` that change only `**.md` or `docs/**` skip the build workflow
+  (`paths-ignore`); `pull_request` and `workflow_dispatch` still run the full verify.
 
 ## Release checklist
 
