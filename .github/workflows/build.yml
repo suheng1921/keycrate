@@ -27,9 +27,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
-          cache-dependency-path: |
-            **/pom.xml
+
+      # Keep the local Maven/Tycho repository across pom changes: the setup-java
+      # cache is keyed only by the pom hash (no restore keys), so every
+      # Dependabot bump used to re-download the whole target platform.
+      - name: Cache Maven repository
+        uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-
 
       - name: Build bundle, feature and p2 repository
         run: mvn -B -ntp verify

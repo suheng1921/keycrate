@@ -15,6 +15,9 @@ exported `io.github.suheng1921.keycrate.api` package keeps
 
 ### Changed
 
+- CI now restores the local Maven/Tycho repository through `actions/cache` with a
+  restore-key prefix instead of `actions/setup-java`'s pom-hash-only cache, so dependency
+  bumps no longer discard the p2 target-platform cache and Tycho verify stays near a minute.
 - The online update site is live at `https://suheng1921.github.io/keycrate/p2/`; the READMEs and
   `docs\install.md` now list it as an installation path instead of a plan, and
   `docs\online-install-plan.md` documents the `github-pages` environment tag rule (`v*`) that the

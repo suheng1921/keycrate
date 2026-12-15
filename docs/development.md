@@ -83,6 +83,11 @@ store a password" rule. The `JDK-only self test` CI job runs exactly this mode.
 * The Eclipse 2026-06 repository names the JUnit bundles `junit-jupiter-api` and
   `junit-jupiter-engine` — there is no `org.junit.jupiter.api` symbolic name — so the tests
   manifest requires those two names.
+* The `build` and `release` workflows restore `~/.m2/repository` with `actions/cache` and the
+  restore-key prefix `maven-<os>-`. `actions/setup-java`'s built-in Maven cache is keyed by
+  `**/pom.xml` and deliberately has no restore keys, so every dependency bump (Dependabot)
+  discarded the p2 target-platform cache and made Tycho verify take about two minutes instead
+  of one.
 
 ## Release checklist
 
