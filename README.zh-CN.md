@@ -11,22 +11,21 @@ KeyCrate 是 **DBeaver Community Edition** 的 Eclipse 插件，把每个已保�
 URL、驱动、用户名和密码。密码默认掩码，只有经过明确确认后才会显示明文。此外还提供导入导出、
 批量改密码，以及叠加在 DBeaver 自身安全存储之上的可选主密码。
 
-```
-数据库(D)
-└── 管理数据库连接                                          Ctrl+Alt+Shift+M
+## 截图
 
-KeyCrate - 数据库连接
-  连接名        驱动     URL                              用户名  密码
-  demo-sqlite   SQLite   jdbc:sqlite:C:\demo\shop.db              (集成认证)
-  demo-mysql    MySQL    jdbc:mysql://db.example.com:3306/  demo   ●●●●●●●●●
+截图里的数据均为示例数据；真实的本地路径、主机名与凭据已替换为脱敏样本。
 
-  [显示密码] [复制密码] [刷新] [导出…] [导入…]
-  [批量改密码…]                        [主密码…]            [关闭]
+**数据库菜单** —— `数据库 → 管理数据库连接`（`Ctrl+Alt+Shift+M`）。
 
-  状态行：共 2 个已保存的连接
-```
+![数据库菜单中的「管理数据库连接」](docs/images/database-menu.png)
 
-> 本仓库**有意不提供截图**：真实截图会暴露本机路径、工作区标题和主机名。需要截图请用脱敏数据自行拍摄。
+**数据库连接窗口** —— 列出已保存连接的连接名、驱动、URL、用户名与掩码密码。
+
+![KeyCrate 数据库连接窗口（密码掩码）](docs/images/connections-masked.png)
+
+**显示密码** —— 经过确认后，密码列显示为明文。
+
+![KeyCrate 数据库连接窗口（显示密码）](docs/images/connections-revealed.png)
 
 > **非官方项目。** 与 DBeaver Corp. 无任何隶属、背书或赞助关系。
 > "DBeaver" 是 DBeaver Corp. 的商标，详见 [NOTICE](NOTICE)。

@@ -12,22 +12,23 @@ connection in one window: URL, driver, user name and password. Passwords are mas
 revealed only after an explicit confirmation. It also provides export/import, batch password change
 and an optional master password on top of DBeaver's own secure storage.
 
-```
-Database(D)
-└── Manage DB Connections                              Ctrl+Alt+Shift+M
+## Screenshots
 
-┌─ KeyCrate - Database connections ───────────────────────────────────────────┐
-│ Connection    Driver   URL                            User    Password       │
-│ demo-sqlite   SQLite   jdbc:sqlite:C:\demo\shop.db            (integrated)  │
-│ demo-mysql    MySQL    jdbc:mysql://db.example.com:3306/  demo  ●●●●●●●●●    │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ [Show passwords] [Copy password] [Refresh] [Export…] [Import…]              │
-│ [Change passwords…]                          [Master password…]    [Close]   │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+The screenshots use example data only; real local paths, host names and credentials were
+replaced with sanitized samples.
 
-> No screenshots ship with this repository on purpose: real ones would expose local file
-> paths, workbench titles and host names. Generate your own with sanitized data if you need them.
+**Database menu** — `Manage DB Connections` (`Ctrl+Alt+Shift+M`) under `Database`.
+
+![Database menu with the Manage DB Connections entry](docs/images/database-menu.png)
+
+**Database connections settings** — every saved connection with name, driver, URL, user name
+and masked password.
+
+![KeyCrate connections window with masked passwords](docs/images/connections-masked.png)
+
+**Show passwords** — after the confirmation, the password column is revealed.
+
+![KeyCrate connections window with passwords revealed](docs/images/connections-revealed.png)
 
 > **Unofficial project.** Not affiliated with, endorsed by or sponsored by DBeaver Corp.
 > "DBeaver" is a trademark of DBeaver Corp. See [NOTICE](NOTICE).

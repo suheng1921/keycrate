@@ -8,6 +8,11 @@ exported `io.github.suheng1921.keycrate.api` package keeps
 
 ## [Unreleased]
 
+### Added
+
+- Sanitized example screenshots (Database menu entry, masked connections window, revealed
+  passwords) in `docs/images/`, embedded into both READMEs.
+
 ### Changed
 
 - The online update site is live at `https://suheng1921.github.io/keycrate/p2/`; the READMEs and
